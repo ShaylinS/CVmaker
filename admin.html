@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CV Admin — Builder</title>
+
+  <!-- Fonts + your existing stylesheet (exact same design) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ---- Admin UI (kept simple) ---- */
+    body{ background: linear-gradient(180deg, var(--bg1), var(--bg2)); }
+    .wrap{ max-width:1200px; margin:18px auto; display:grid; grid-template-columns: 430px 1fr; gap:16px; align-items:start; }
+    .panel{
+      background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 30px rgba(16,24,40,.08); overflow:hidden;
+    }
+    .panel-h{ padding:14px 16px; background:linear-gradient(135deg,var(--grad1),var(--grad2)); border-bottom:1px solid var(--border); }
+    .panel-h h1{ font:600 18px 'Poppins',system-ui; margin:0; letter-spacing:.02em; color:#041022; }
+    .panel-b{ padding:14px 16px 18px 16px; }
+    .field{ margin:0 0 10px 0; }
+    .field label{
+      display:block; font:700 12px/1 'Poppins',system-ui; letter-spacing:.06em; text-transform:uppercase; color:#0b1220; margin:0 0 6px 0;
+    }
+    .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field input[type="url"], .field textarea{
+      width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font:14px Inter,system-ui; background:#fff;
+    }
+    .two{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .hr{ height:1px; background:var(--border); margin:12px 0; }
+    .row{ display:flex; gap:8px; flex-wrap:wrap; }
+    .btn{ padding:8px 12px; border:1px solid var(--border); border-radius:999px; font:700 12px/1 Inter,system-ui; background:#fff; cursor:pointer; }
+    .btn--pink{ background:linear-gradient(135deg,var(--grad1),var(--grad2)); color:#041022; border:none; }
+    .btn--danger{ border-color:#f3c0d2; color:#9c1a4f; background:#fff; }
+    .card{ border:1px dashed var(--border); border-radius:12px; padding:12px; margin-bottom:10px; background:#fff; }
+
+    /* Preview on the right uses your exact CV markup */
+    .preview .sheet{ margin:0; }
+
+    /* Print: hide the admin UI; print only the CV sheet with your original A4 rules */
+    @media print{
+      @page{ size:A4; margin: 7mm; } /* keep your original snug margin */
+      body{ background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .panel{ display:none !important; }    /* hide admin UI */
+      .preview{ grid-column:1/-1; }         /* only CV remains */
+      .sheet{ box-shadow:none !important; border:0 !important; margin:0 auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- LEFT: Admin form -->
+    <section class="panel">
+      <div class="panel-h"><h1>CV Admin — Fill the fields</h1></div>
+      <div class="panel-b">
+        <!-- Header -->
+        <div class="field"><label>Name</label><input id="f_name" type="text" value="Tamara Ramsamy"></div>
+        <div class="field"><label>Role / Title</label><input id="f_role" type="text" value="Training Administrator • Admin & HR Officer"></div>
+        <div class="two">
+          <div class="field"><label>Phone</label><input id="f_phone" type="tel" value="+27 81 384 7541"></div>
+          <div class="field"><label>Email</label><input id="f_email" type="email" value="Ramsamyt01@gmail.com"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>Location</label><input id="f_loc" type="text" value="Durban, South Africa"></div>
+          <div class="field"><label>Headshot URL</label><input id="f_photo" type="url" placeholder="tam.jpg"></div>
+        </div>
+
+        <div class="hr"></div>
+
+        <!-- Sidebar content -->
+        <div class="field"><label>Profile</label>
+          <textarea id="f_profile" rows="4">Energetic training and administration specialist with 9+ years’ experience coordinating learning, elevating office operations, and supporting HR processes in fast-paced, service-driven environments. Known for reliability, clear communication, and meticulous execution from planning to post-training reporting.</textarea>
+        </div>
+        <div class="field"><label>Core Skills (comma-separated)</label>
+          <input id="f_skills" type="text" value="Training Coordination, LMS Administration, Office & Records Management, Stakeholder Communication, Payroll Support, Procurement & Inventory, Reporting (Excel), Travel & Meetings, Policy & Compliance, Onboarding & Induction">
+        </div>
+        <div class="field"><label>Software (one per line)</label>
+          <textarea id="f_software" rows="4">Microsoft Word, Excel, PowerPoint
+BambooHR
+Salesforce
+Monday.com
+360 Learning Platform</textarea>
+        </div>
+
+        <div class="field"><label>Education (blocks separated by a blank line; first line title, second line school)</label>
+          <textarea id="f_edu" rows="6">National Diploma, Human Resources Management
+Careers Business Institute — Durban, KZN
+
+Grade 12 / Matric (Bachelor Pass)
+Arena Park Secondary</textarea>
+        </div>
+
+        <div class="field"><label>Certifications (one per line)</label>
+          <textarea id="f_certs" rows="3">Administrative Course — Cyber Computer College</textarea>
+        </div>
+
+        <div class="two">
+          <div class="field"><label>Driver’s License</label><input id="f_license" type="text" value="Code 08 (own vehicle)"></div>
+          <div class="field"><label>Languages</label><input id="f_langs" type="text" value="English"></div>
+        </div>
+
+        <div class="field"><label>Interests</label><input id="f_interests" type="text" value="Reading, travel, people-focused events, animal welfare"></div>
+
+        <div class="hr"></div>
+
+        <!-- Experience repeater -->
+        <div class="row">
+          <button class="btn btn--pink" id="addExp">+ Add Experience</button>
+          <button class="btn" id="save">Save Draft</button>
+          <button class="btn" id="load">Load Draft</button>
+          <button class="btn btn--danger" id="reset">Reset</button>
+        </div>
+        <div id="expList" style="margin-top:10px;"></div>
+
+        <div class="hr"></div>
+        <div class="row">
+          <button class="btn btn--pink" id="export">Export PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Live preview using your exact CV markup -->
+    <section class="preview">
+      <main class="sheet" id="cv">
+        <header class="header">
+          <div class="header-grid">
+            <div class="id">
+              <h1 class="name" id="v_name">Tamara Ramsamy</h1>
+              <p class="role" id="v_role">Training Administrator • Admin & HR Officer</p>
+              <div class="contact">
+                <a id="v_phone" href="tel:+27813847541">081&nbsp;384&nbsp;7541</a>
+                <span>•</span>
+                <a id="v_email" href="mailto:Ramsamyt01@gmail.com">Ramsamyt01@gmail.com</a>
+                <span>•</span>
+                <span id="v_loc">Durban, South Africa</span>
+              </div>
+            </div>
+            <figure class="photo">
+              <img id="v_photo" src="tam.jpg" alt="Headshot of Tamara Ramsamy" onerror="this.classList.add('placeholder');" />
+            </figure>
+          </div>
+        </header>
+
+        <div class="columns">
+          <!-- Sidebar -->
+          <aside class="sidebar">
+            <section>
+              <h2>Profile</h2>
+              <p id="v_profile"></p>
+            </section>
+
+            <section>
+              <h2>Core Skills</h2>
+              <ul class="tags" id="v_skills"></ul>
+            </section>
+
+            <section>
+              <h2>Software</h2>
+              <ul class="bullets" id="v_software"></ul>
+            </section>
+
+            <section class="stacked">
+              <div>
+                <h2>Education</h2>
+                <div id="v_edu"></div>
+              </div>
+              <div>
+                <h2>Certifications</h2>
+                <ul class="bullets" id="v_certs"></ul>
+              </div>
+            </section>
+
+            <section>
+              <h2>Details</h2>
+              <ul class="bullets compact" id="v_details"></ul>
+            </section>
+
+            <section>
+              <h2>Interests</h2>
+              <p id="v_interests"></p>
+            </section>
+          </aside>
+
+          <!-- Main content -->
+          <section class="content">
+            <section>
+              <h2>Experience</h2>
+              <div id="v_experience"></div>
+            </section>
+          </section>
+        </div>
+
+        <footer class="footer">
+          <div class="footer-bar"></div>
+        </footer>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    // ---------- helpers ----------
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+    const lines = v => (v||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    const csv   = v => (v||"").split(",").map(s=>s.trim()).filter(Boolean);
+
+    // ---------- render ----------
+    function render(){
+      // header
+      const name = $('#f_name').value.trim();
+      $('#v_name').textContent = name || 'Your Name';
+      $('#v_role').textContent = $('#f_role').value.trim();
+
+      const phone = $('#f_phone').value.trim();
+      $('#v_phone').textContent = phone ? phone.replace(/^\+?27\s?/, '0') : '';
+      $('#v_phone').href = phone ? 'tel:' + phone.replace(/\s+/g,'') : '#';
+
+      const email = $('#f_email').value.trim();
+      $('#v_email').textContent = email;
+      $('#v_email').href = email ? 'mailto:' + email : '#';
+      $('#v_loc').textContent = $('#f_loc').value.trim();
+
+      const photo = $('#f_photo').value.trim();
+      if (photo) $('#v_photo').src = photo;
+
+      // sidebar
+      $('#v_profile').textContent = $('#f_profile').value.trim();
+
+      const vSkills = $('#v_skills');
+      vSkills.innerHTML = '';
+      csv($('#f_skills').value).forEach(s => {
+        const li = document.createElement('li'); li.textContent = s; vSkills.appendChild(li);
+      });
+
+      const vSoft = $('#v_software'); vSoft.innerHTML = '';
+      lines($('#f_software').value).forEach(s => {
+        const li = document.createElement('li'); li.textContent = s; vSoft.appendChild(li);
+      });
+
+      const vEdu = $('#v_edu'); vEdu.innerHTML = '';
+      $('#f_edu').value.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).forEach(block=>{
+        const [l1,...rest]=block.split(/\r?\n/);
+        const p = document.createElement('p');
+        p.className='edu';
+        p.innerHTML = `<strong>${l1||''}</strong><br/>${(rest||[]).join(' ').trim()}`;
+        vEdu.appendChild(p);
+      });
+
+      const vCerts = $('#v_certs'); vCerts.innerHTML='';
+      lines($('#f_certs').value).forEach(c => { const li=document.createElement('li'); li.textContent=c; vCerts.appendChild(li); });
+
+      const vDetails = $('#v_details'); vDetails.innerHTML='';
+      const d1 = $('#f_license').value.trim(); if(d1){ const li=document.createElement('li'); li.textContent='Driver’s License: ' + d1; vDetails.appendChild(li); }
+      const d2 = $('#f_langs').value.trim();  if(d2){ const li=document.createElement('li'); li.textContent='Languages: ' + d2; vDetails.appendChild(li); }
+
+      $('#v_interests').textContent = $('#f_interests').value.trim();
+
+      // experience
+      const vExp = $('#v_experience'); vExp.innerHTML='';
+      [...$('#expList').children].forEach(card=>{
+        const title = card.querySelector('.x-title').value.trim();
+        const meta  = card.querySelector('.x-meta').value.trim();
+        const date  = card.querySelector('.x-date').value.trim();
+        const blts  = lines(card.querySelector('.x-bullets').value);
+        const ref   = card.querySelector('.x-ref').value.trim();
+
+        if (!(title || meta || date || blts.length || ref)) return;
+
+        const art = document.createElement('article');
+        art.className='job';
+        art.innerHTML = `
+          <div class="job-head">
+            <h3>${title||''}</h3>
+            <span class="meta">${meta||''}</span>
+            <span class="date">${date||''}</span>
+          </div>
+          <ul>${blts.map(t=>`<li>${t}</li>`).join('')}</ul>
+          ${ref ? `<p class="refs"><em>Reference:</em> ${ref}</p>` : ''}
+        `;
+        vExp.appendChild(art);
+      });
+    }
+
+    // ---------- experience repeater ----------
+    function addExp(seed={}){
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `
+        <div class="field"><label>Job Title</label><input class="x-title" type="text" value="${seed.title||''}"></div>
+        <div class="two">
+          <div class="field"><label>Company • City</label><input class="x-meta" type="text" value="${seed.meta||''}"></div>
+          <div class="field"><label>Date Range</label><input class="x-date" type="text" value="${seed.date||''}"></div>
+        </div>
+        <div class="field"><label>Bullets (one per line)</label><textarea class="x-bullets" rows="5">${(seed.bullets||[]).join('\n')}</textarea></div>
+        <div class="field"><label>Reference (optional)</label><input class="x-ref" type="text" value="${seed.ref||''}" placeholder="Name — phone / email"></div>
+        <div class="row"><button class="btn btn--danger" type="button">Remove</button></div>
+      `;
+      card.querySelector('.btn--danger').onclick = ()=>{ card.remove(); render(); saveDraft(); };
+      $('#expList').prepend(card);
+      bindInputs(card.querySelectorAll('input,textarea'));
+    }
+
+    // ---------- persistence ----------
+    function snapshot(){
+      const exps = [...$('#expList').children].map(card=>({
+        title: card.querySelector('.x-title').value,
+        meta: card.querySelector('.x-meta').value,
+        date: card.querySelector('.x-date').value,
+        bullets: lines(card.querySelector('.x-bullets').value),
+        ref: card.querySelector('.x-ref').value
+      }));
+      return {
+        name: $('#f_name').value, role: $('#f_role').value, phone: $('#f_phone').value,
+        email: $('#f_email').value, loc: $('#f_loc').value, photo: $('#f_photo').value,
+        profile: $('#f_profile').value, skills: $('#f_skills').value, software: $('#f_software').value,
+        edu: $('#f_edu').value, certs: $('#f_certs').value, license: $('#f_license').value,
+        langs: $('#f_langs').value, interests: $('#f_interests').value, exps
+      };
+    }
+    function hydrate(d){
+      if(!d) return;
+      $('#f_name').value=d.name||''; $('#f_role').value=d.role||''; $('#f_phone').value=d.phone||'';
+      $('#f_email').value=d.email||''; $('#f_loc').value=d.loc||''; $('#f_photo').value=d.photo||'';
+      $('#f_profile').value=d.profile||''; $('#f_skills').value=d.skills||''; $('#f_software').value=d.software||'';
+      $('#f_edu').value=d.edu||''; $('#f_certs').value=d.certs||''; $('#f_license').value=d.license||'';
+      $('#f_langs').value=d.langs||''; $('#f_interests').value=d.interests||'';
+      $('#expList').innerHTML='';
+      (d.exps||[]).forEach(addExp);
+      render();
+    }
+    function saveDraft(){ localStorage.setItem('cv_admin_draft', JSON.stringify(snapshot())); }
+    function loadDraft(){
+      try{ const s = localStorage.getItem('cv_admin_draft'); if(s){ hydrate(JSON.parse(s)); return true; } }catch(e){}
+      return false;
+    }
+
+    // ---------- printing ----------
+    async function exportPDF(){
+      // Wait until fonts/layout ready
+      if (document.fonts?.ready) { try { await document.fonts.ready; } catch(e){} }
+      await new Promise(r => requestAnimationFrame(r));
+      window.print(); // uses your style.css @media print (A4, snug, 1-page)
+    }
+
+    // ---------- wiring ----------
+    function bindInputs(list){ list.forEach(el => el.oninput = ()=>{ render(); saveDraft(); }); }
+    bindInputs($$('input,textarea'));
+    $('#addExp').onclick = ()=> addExp();
+    $('#save').onclick = saveDraft;
+    $('#load').onclick = ()=> loadDraft() || alert('No draft saved yet.');
+    $('#reset').onclick = ()=>{ if(confirm('Clear all fields and draft?')){ localStorage.removeItem('cv_admin_draft'); location.reload(); } };
+    $('#export').onclick = exportPDF;
+
+    // Seed experiences if no draft
+    (function init(){
+      if(!loadDraft()){
+        addExp({
+          title:'Training Administrator',
+          meta:'First Group Investment Holding — Durban',
+          date:'Mar 2025 – Present',
+          bullets:[
+            'Own the end-to-end training calendar: coordinate facilitators, venues, virtual links, attendance and completion tracking.',
+            'Administer the LMS: upload content, enrol learners, track compliance and generate weekly/monthly dashboards.',
+            'Manage training stock, supplier quotes and purchase orders; reconcile spend against budgets.'
+          ],
+          ref:'Shamilia Moodley — 082 923 1562'
+        });
+        addExp({
+          title:'Administration Officer & Human Resource Officer',
+          meta:'Lumi Technologies Middle East — Dubai, UAE',
+          date:'Aug 2023 – Sep 2024',
+          bullets:[
+            'Coordinated end-to-end payments workflow; tracked invoices and supplier statements.',
+            'Ran office operations: correspondence, meeting logistics, travel and accommodation.',
+            'Supported HR: contracts, salary letters, leave tracking and onboarding checklists.'
+          ],
+          ref:'MD Yousef Qaren — +971 050 676 8860 / yousef.qaren@lumiglobal.com'
+        });
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
